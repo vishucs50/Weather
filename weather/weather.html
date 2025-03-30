@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        * {
+            border: 0;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            height: 80px;
+            width: 300px;
+            background: linear-gradient(135deg, #00feba, #5b548a);
+            border-radius: 20px;
+            position: relative;
+            color: white;
+            transition: height 0.2s ease-in-out;
+        }
+        input {
+            position: absolute;
+            height: 30px;
+            width: 200px;
+            border-radius: 20px;
+            top: 20px;
+            left: 20px;
+            text-indent: 20px;
+            outline: none;
+
+        }
+        .newweather{
+            display: none;
+        }
+
+        button {
+            position: absolute;
+            top: 20px;
+            width: 30px;
+            height: 30px;
+            left: 230px;
+            background-color: white;
+            border-radius: 20px;
+            color: black;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          
+        }
+
+        .weather {
+            position: absolute;
+            top: 80px;
+            left: 20px;
+            height: 300px;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .humidity {
+            height: 50px;
+            width: 100px;
+
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            display: flex;
+        }
+
+        .wind {
+            height: 50px;
+            width: 130px;
+            position: absolute;
+            bottom: 30px;
+            right: 20px;
+            display: flex;
+        }
+        img{
+            width: 100px;
+        }
+       
+
+
+        
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <input type="text" id="inp" placeholder="enter a city">
+        <button class="btn"><i class='bx bx-search-alt'></i></button>
+        <div class="newweather">
+
+            <div class="weather">
+                <h1 class="img"><img class="vishu" src="4102316_cloud_drizzle_rain_weather_icon.png" alt=""></i></h1>
+                <h1 class="temp">22°C</h1>
+                <h2 class="city">New York</h2>
+            </div>
+            <div class="humidity">
+                <i class='bx bx-water' style="font-size: 40px;"></i>
+                <div>
+                    <p class=" windspeed">50%</p>
+                    <p>Humidity</p>
+                </div>
+            </div>
+            <div class="wind">
+                <i class='bx bx-wind' style="font-size: 40px;"></i>
+                <div>
+                    <p class="windspeed">15km/h</p>
+                    <p>Wind speed</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        weather = async (city) => {
+            let p = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=52ce27c3d7735226590542b741bfb77b&units=metric`)
+            let data = await p.json();
+            document.querySelector('.temp').innerHTML = Math.round(data.main.temp) + "°C"
+            document.querySelector('.city').innerHTML = data.name
+            document.getElementsByClassName('windspeed')[0].innerHTML = data.main.humidity + "%"
+            document.getElementsByClassName('windspeed')[1].innerHTML = data.wind.speed + "km/h"
+            let image = document.querySelector('.img');
+            let img = document.querySelector('.vishu');
+
+            if (data.weather[0].main=== "Clear") {
+                img.src = 'pngwing.com (3).png';  
+                img.alt = 'Sunny Weather';
+                image.appendChild(img);
+            }
+            if (data.weather[0].main === "Clouds") {
+                img.src = 'pngwing.com (1).png';  
+                img.alt = 'cloudy Weather';
+                image.appendChild(img);
+            }
+            if (data.weather[0].main === "Rain") {
+                img.src = 'pngwing.com.png';  
+                img.alt = 'Sunny Weather';
+                image.appendChild(img);
+            }
+            if (data.weather[0].main === "Mist") {
+                img.src = 'pngwing.com (2).png';  
+                img.alt = 'Sunny Weather';
+                image.appendChild(img);
+            }
+            if (data.weather[0].main === "Drizzle") {
+                img.src = '4102316_cloud_drizzle_rain_weather_icon.png';  
+                img.alt = 'Sunny Weather';
+                image.appendChild(img);
+            }
+            localStorage.setItem("lastCity", input.value);
+            console.log(data);
+        }
+        let btn = document.querySelector('.btn');
+        let input = document.getElementById('inp');
+
+        
+        btn.addEventListener("click",()=>weather(input.value))
+        btn.addEventListener("click",()=>{
+            document.querySelector('.container').style.height='500px';
+            document.querySelector('.newweather').style.display='block';
+        })
+        window.addEventListener("load", () => {
+        let lastCity = localStorage.getItem("lastCity");
+        if (lastCity) {
+            weather(lastCity);
+            document.querySelector('.container').style.height = '500px';
+            document.querySelector('.newweather').style.display = 'block';
+        }
+    })
+    </script>
+</body>
+
+</html>
