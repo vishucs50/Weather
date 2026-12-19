@@ -76,7 +76,7 @@
       $('wind').textContent = Number.isFinite(current.windKph) ? Math.round(current.windKph) + ' km/h' : 'Not reported';
       $('feels-detail').textContent = Number.isFinite(current.feelsLikeC) ? Math.round(current.feelsLikeC) + degree + 'C' : 'Not reported';
       $('pressure').textContent = Number.isFinite(current.pressureHpa) ? current.pressureHpa + ' hPa' : 'Not reported';
-      $('updated').textContent = 'Current information from Google Search'; $('live-badge').hidden = false;
+      $('updated').textContent = 'Live forecast from Open-Meteo'; $('live-badge').hidden = false;
       $('ai-copy').textContent = data.advice || 'Dress for the reported conditions and check the sources for local updates.';
       const row = $('forecast-row'); row.replaceChildren(); row.hidden = false; $('forecast-empty').hidden = true;
       for (const item of (data.forecast || []).slice(0,5)) {
