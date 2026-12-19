@@ -1,14 +1,13 @@
 # Daylight Weather
 
-A responsive weather dashboard with a five-day outlook and AI generated outfit and planning tips. It is a static frontend with Vercel serverless functions; API credentials stay on the server.
+A responsive weather dashboard with a five-day outlook and practical weather tips. Gemini uses Google Search grounding to retrieve current weather and forecast information; there is no OpenWeather dependency. Search results can vary by city and source availability.
 
 ## Set up
 
 Add these environment variables in Vercel project settings (and in `.env.local` for local development):
 
-- `OPENWEATHER_API_KEY` — an OpenWeather API key with access to Current Weather and 5 Day / 3 Hour Forecast.
-- `GEMINI_API_KEY` — a Google AI Studio API key for the AI tips.
-- `GEMINI_MODEL` — optional Gemini model override. Defaults to `gemini-2.5-flash`.
+- `GEMINI_API_KEY` — a Google AI Studio API key. It is used server-side for weather lookup, forecasts, and tips.
+- `GEMINI_MODEL` — optional Gemini model override. Defaults to `gemini-3.8-flash`.
 
 Run locally with the Vercel CLI after creating `.env.local`:
 
@@ -16,4 +15,4 @@ Run locally with the Vercel CLI after creating `.env.local`:
 npx vercel dev
 ```
 
-Deploy by importing this folder into Vercel, adding the environment variables, and deploying. Vercel serves `index.html` and deploys the functions in `api/` automatically. For a simple static preview, open `weather.html`; live data and AI tips require the Vercel functions and configured keys.
+Deploy by importing this folder into Vercel, adding `GEMINI_API_KEY`, and deploying. Vercel serves `index.html` and deploys the function in `api/` automatically. For a simple static preview, open `weather.html`; live weather requires the Vercel function and configured Gemini key. Gemini's Google Search grounding is billed/limited according to the Google AI Studio plan and the available model.
