@@ -7,8 +7,8 @@ A responsive weather dashboard with a five-day outlook and AI generated outfit a
 Add these environment variables in Vercel project settings (and in `.env.local` for local development):
 
 - `OPENWEATHER_API_KEY` — an OpenWeather API key with access to Current Weather and 5 Day / 3 Hour Forecast.
-- `OPENAI_API_KEY` — an OpenAI API key for the AI tips. The app uses `gpt-4.1-mini` by default.
-- `OPENAI_MODEL` — optional model override.
+- `GEMINI_API_KEY` — a Google AI Studio API key for the AI tips.
+- `GEMINI_MODEL` — optional Gemini model override. Defaults to `gemini-2.5-flash`.
 
 Run locally with the Vercel CLI after creating `.env.local`:
 
